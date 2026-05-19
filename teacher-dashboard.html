@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Teacher Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Teacher Panel</h2>
+
+<ul>
+
+<li class="active">
+<a href="teacher-dashboard.html">
+<i class="fa fa-home"></i>
+Dashboard
+</a>
+</li>
+
+<li>
+<a href="create-test.html">
+<i class="fa fa-book"></i>
+Create Test
+</a>
+</li>
+
+<li>
+<a href="check-test.html">
+<i class="fa fa-check"></i>
+Check Tests
+</a>
+</li>
+
+<li>
+<a href="enter-marks.html">
+<i class="fa fa-pen"></i>
+Enter Marks
+</a>
+</li>
+
+<li>
+<a href="#">
+<i class="fa fa-user"></i>
+Profile
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+<h1>Teacher Dashboard</h1>
+
+<div class="admin">
+
+<i class="fa fa-user-circle"></i>
+
+Teacher
+
+</div>
+
+</div>
+
+<!-- CARDS -->
+
+<div class="cards">
+
+<div class="card">
+
+<i class="fa fa-book-open"></i>
+
+<h2>12</h2>
+
+<p>Total Tests</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa fa-users"></i>
+
+<h2>120</h2>
+
+<p>Total Students</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa fa-file-circle-check"></i>
+
+<h2>80</h2>
+
+<p>Checked Tests</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa fa-chart-column"></i>
+
+<h2>89%</h2>
+
+<p>Class Average</p>
+
+</div>
+
+</div>
+
+<!-- GRAPH -->
+
+<div class="graph-box">
+
+<h2>Student Performance Analytics</h2>
+
+<canvas id="teacherChart"></canvas>
+
+</div>
+
+<!-- RECENT TESTS -->
+
+<div class="table-box">
+
+<h2>Recent Test Activity</h2>
+
+<br>
+
+<table>
+
+<tr>
+
+<th>Test</th>
+<th>Subject</th>
+<th>Status</th>
+
+</tr>
+
+<tr>
+
+<td>Quiz 1</td>
+<td>Math</td>
+<td class="completed">Completed</td>
+
+</tr>
+
+<tr>
+
+<td>Mid Term</td>
+<td>Science</td>
+<td class="pending">Pending</td>
+
+</tr>
+
+<tr>
+
+<td>Assignment</td>
+<td>English</td>
+<td class="completed">Checked</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- CHART -->
+
+<script>
+
+const teacherCtx =
+document.getElementById('teacherChart');
+
+new Chart(teacherCtx, {
+
+type:'bar',
+
+data:{
+
+labels:[
+'Math',
+'Science',
+'English',
+'Physics',
+'Computer'
+],
+
+datasets:[{
+
+label:'Average Student Marks',
+
+data:[85,72,90,78,88],
+
+backgroundColor:[
+'#2563eb',
+'#0ea5e9',
+'#7c3aed',
+'#14b8a6',
+'#f59e0b'
+],
+
+borderRadius:10
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+legend:{
+display:true
+}
+},
+
+scales:{
+y:{
+beginAtZero:true,
+max:100
+}
+}
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

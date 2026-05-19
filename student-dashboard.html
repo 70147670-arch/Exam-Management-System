@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Student Panel</h2>
+
+<ul>
+
+<li class="active">
+<a href="student-dashboard.html">
+<i class="fa fa-home"></i>
+Dashboard
+</a>
+</li>
+
+<li>
+<a href="attempt-test.html">
+<i class="fa fa-file-pen"></i>
+Attempt Test
+</a>
+</li>
+
+<li>
+<a href="student-result.html">
+<i class="fa fa-chart-column"></i>
+My Results
+</a>
+</li>
+
+<li>
+<a href="#">
+<i class="fa fa-user"></i>
+Profile
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+<h1>Student Dashboard</h1>
+
+<div class="admin">
+
+<i class="fa fa-user-circle"></i>
+
+Student
+
+</div>
+
+</div>
+
+<!-- CARDS -->
+
+<div class="cards">
+
+<div class="card">
+
+<i class="fa fa-book"></i>
+
+<h2>5</h2>
+
+<p>Upcoming Tests</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa fa-chart-line"></i>
+
+<h2>88%</h2>
+
+<p>Average Progress</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa fa-check-circle"></i>
+
+<h2>12</h2>
+
+<p>Completed Tests</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa fa-award"></i>
+
+<h2>A+</h2>
+
+<p>Current Grade</p>
+
+</div>
+
+</div>
+
+<!-- GRAPH -->
+
+<div class="graph-box">
+
+<h2>My Performance Graph</h2>
+
+<canvas id="studentChart"></canvas>
+
+</div>
+
+<!-- TEST TABLE -->
+
+<div class="table-box">
+
+<h2>Recent Tests</h2>
+
+<br>
+
+<table>
+
+<tr>
+
+<th>Subject</th>
+<th>Marks</th>
+<th>Status</th>
+
+</tr>
+
+<tr>
+
+<td>Math</td>
+<td>85%</td>
+<td class="completed">Pass</td>
+
+</tr>
+
+<tr>
+
+<td>Science</td>
+<td>78%</td>
+<td class="completed">Pass</td>
+
+</tr>
+
+<tr>
+
+<td>English</td>
+<td>92%</td>
+<td class="completed">Pass</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- CHART JS -->
+
+<script>
+
+const studentCtx =
+document.getElementById('studentChart');
+
+new Chart(studentCtx, {
+
+type:'line',
+
+data:{
+
+labels:[
+'Math',
+'Science',
+'English',
+'Physics',
+'Computer'
+],
+
+datasets:[{
+
+label:'Marks Percentage',
+
+data:[85,78,92,80,88],
+
+fill:true,
+
+backgroundColor:'rgba(37,99,235,0.2)',
+
+borderColor:'#2563eb',
+
+tension:0.4
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+legend:{
+display:true
+}
+},
+
+scales:{
+y:{
+beginAtZero:true,
+max:100
+}
+}
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
